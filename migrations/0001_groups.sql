@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS groups (
+  code TEXT PRIMARY KEY,
+  revision INTEGER NOT NULL,
+  payload TEXT NOT NULL
+);
