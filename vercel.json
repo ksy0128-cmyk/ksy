@@ -1,0 +1,14 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/api",
+      "destination": "https://uri-eonje-calendar-mwx474ns.regalhornbill3.chatgpt.site/api"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://uri-eonje-calendar-mwx474ns.regalhornbill3.chatgpt.site/api/:path*"
+    }
+  ]
+}
