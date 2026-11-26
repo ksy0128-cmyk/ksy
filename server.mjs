@@ -3,7 +3,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {readFile} from 'node:fs/promises';
 import {api} from './api.mjs';
 const sqlite=new DatabaseSync(process.env.DB_PATH||new URL('./groups.sqlite',import.meta.url));
-sqlite.exec(await readFile(new URL('./migrations/0001_groups.sql',import.meta.url),'utf8'));
+sqlite.exec(await readFile(new URL('./drizzle/0001_groups.sql',import.meta.url),'utf8'));
 const db={
   get(code){const row=sqlite.prepare('SELECT payload FROM groups WHERE code=?').get(code);return row&&JSON.parse(row.payload);},
   create(code,group){return sqlite.prepare('INSERT OR IGNORE INTO groups VALUES(?,?,?)').run(code,group.revision,JSON.stringify(group)).changes===1;},
